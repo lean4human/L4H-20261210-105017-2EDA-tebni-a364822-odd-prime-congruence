@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105017-2EDA-tebni-a364822-odd-prime-congruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the sequence $a(n)$ for nonnegative integers $n$ by the exponential generating function\n$$\n\\sum_{n=0}^{\\infty} a(n)\\frac{x^n}{n!}\n=\\frac{\\cosh x}{1-2\\sinh x}.\n$$\nThis identity is interpreted in the ring of formal power series over $\\mathbb{Q}$, so $a(n)=n![x^n]\\bigl(\\cosh x/(1-2\\sinh x)\\bigr)$.\n\nTebni conjectures that for every prime $p>2$, the coefficient $a(p)$ is an integer satisfying\n$$\na(p)\\equiv 2\\pmod p.\n$$\nEquivalently, there exists $z\\in\\mathbb{Z}$ with $z=a(p)$ in $\\mathbb{Q}$ and $z\\equiv 2\\pmod p$.",
+          "title": "Tebni's odd-prime congruence conjecture for OEIS A364822",
+          "value": "The conjecture identifies the residue of every odd prime-indexed coefficient of a hyperbolic exponential generating function modulo its index."
+        },
+        "zh": {
+          "statement": "对非负整数 $n$，用指数生成函数定义数列 $a(n)$\n$$\n\\sum_{n=0}^{\\infty} a(n)\\frac{x^n}{n!}\n=\\frac{\\cosh x}{1-2\\sinh x}.\n$$\n将上述恒等式理解为有理数域 $\\mathbb{Q}$ 上的形式幂级数恒等式，即 $a(n)=n![x^n]\\bigl(\\cosh x/(1-2\\sinh x)\\bigr)$。\n\nTebni 猜想，对于每个满足 $p>2$ 的素数 $p$，系数 $a(p)$ 是整数，并且\n$$\na(p)\\equiv 2\\pmod p.\n$$\n等价地，存在整数 $z\\in\\mathbb{Z}$，使得 $z=a(p)$ 在 $\\mathbb{Q}$ 中成立，并且 $z\\equiv 2\\pmod p$。",
+          "title": "Tebni 关于 OEIS A364822 的奇素数同余猜想",
+          "value": "该猜想刻画双曲函数指数生成函数中每个奇素数下标系数对该下标取模后的余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mélika Tebni"
+        ],
+        "locator": "A364822, COMMENTS, first conjecture: “Conjectures: For p prime (p > 2), a(p) == 2 (mod p).” The NAME and OFFSET fields specify the exponential generating function and index starting at zero.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring proves the full conjecture, including an integer witness for each odd prime, in D5.S1.Recurrence.Residue.TebniA364822.result at 1161e97e2525bf5f234321685d4420c8c52f30a4. The problem archive records this as the resolution of issue #18643.",
+        "revision": "27110490dda87a21dc55b2d529d5096a446949e9",
+        "sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921"
+      },
+      "state": "preparing",
+      "target_digest": "6f683a0087d5cd1fd4cf05dc8ea85b81914add1b7acf418ecbadc4ad664dc4e4"
+    }
+  }
 }
