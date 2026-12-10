@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is included. Both the numerator and denominator have constant coefficient one, yielding a(0)=1.",
+      "clause": "egf-coefficient",
+      "conclusion": "The function a(n) is n factorial times the ordinary degree-n coefficient of the quotient in the OEIS sequence name.",
+      "definitions": "Lean selects degree n of cosh times the inverse denominator and multiplies by n factorial to implement exponential coefficients.",
+      "dependencies": "This definition uses both hyperbolic series, the denominator inverse and coefficient extraction over the rationals.",
+      "hypotheses": "The formal variable requires no analytic convergence condition. Every natural n is allowed in the definition.",
+      "nonvacuity": "The source lists a(0)=1 and further concrete values, and the formal coefficient is defined at every natural index.",
+      "quantifiers": "The coefficient function has a natural argument n, covering every nonnegative degree from the OEIS OFFSET.",
+      "scope_and_credit": "The OEIS NAME, OFFSET and Mathematica formula describe this common definition for both COMMENTS conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the even branch gives 1/0!=1. At n=1 the odd branch gives zero.",
+      "clause": "formal-cosh",
+      "conclusion": "The nonzero terms occur at degrees 2k with coefficient 1/(2k)!, as specified by the cosh expansion.",
+      "definitions": "Even n has the rational reciprocal of n factorial. The coefficient is zero when n is odd.",
+      "dependencies": "PowerSeries.mk uses natural parity and rational inverse factorials. Each natural factorial is nonzero.",
+      "hypotheses": "The parity split is part of the formal series definition and applies independently of the prime hypotheses.",
+      "nonvacuity": "The even branch includes the constant term and positive even degrees, with the odd branch also defined.",
+      "quantifiers": "The sum ranges over every natural k. PowerSeries.mk specifies every coefficient by the natural degree n.",
+      "scope_and_credit": "This expands the cosh factor in the OEIS NAME, in agreement with the TrureTuring source archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is zero, and the degree-one coefficient is one, matching the first term x.",
+      "clause": "formal-sinh",
+      "conclusion": "The surviving terms have degrees 2k+1 and coefficients 1/(2k+1)!, as in the frozen expansion.",
+      "definitions": "Even degrees have zero coefficient, and odd degrees have coefficient equal to the reciprocal of n factorial.",
+      "dependencies": "PowerSeries.mk uses parity and rational inverse factorials. The zero constant term determines the denominator unit check.",
+      "hypotheses": "The parity split defines all degrees independently of any conditions on the prime p in the claim.",
+      "nonvacuity": "Both parity cases occur, and the degree-one coefficient exhibits a nonzero term.",
+      "quantifiers": "The sum ranges over every natural k and the Lean constructor assigns a coefficient to each degree n.",
+      "scope_and_credit": "This interprets the sinh factor in the OEIS NAME with the odd-index convention made explicit in the source archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient is one, and the inverse also has constant coefficient one.",
+      "clause": "denominator-unit",
+      "conclusion": "The inverse in the Lean coefficient function implements division by the same denominator as the OEIS generating function.",
+      "definitions": "Subtracting twice the formal sinh series from one yields constant coefficient one because sinh has zero constant coefficient.",
+      "dependencies": "The unit calculation depends on the even branch of the sinh definition and inversion in the formal rational power series ring.",
+      "hypotheses": "Inversion of a formal power series over the rationals is valid with a nonzero constant coefficient, as holds in this definition.",
+      "nonvacuity": "The displayed denominator is a unit by construction, and the formal variable can remain symbolic at every degree.",
+      "quantifiers": "The constant coefficient is taken at natural degree zero. The same denominator is used for every n.",
+      "scope_and_credit": "This gives the formal meaning of the OEIS generating function quotient and follows from its specified denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound excludes p=2. OEIS gives a(2)=9, which has residue 1 modulo 2.",
+      "clause": "odd-prime-domain",
+      "conclusion": "Every natural prime greater than two must admit the integer witness and congruence that follow the implications.",
+      "definitions": "The binder uses natural primality p.Prime and natural strict order 2 < p to specify odd primes.",
+      "dependencies": "The domain uses the natural number type, primality and order. The formal coefficient enters the conclusion.",
+      "hypotheses": "The obligation is conditioned only on primality and the strict bound, with no finite limit on admissible p.",
+      "nonvacuity": "The prime 3 satisfies both conditions, so the universal proposition has admissible instances.",
+      "quantifiers": "The universal quantifier ranges over all natural p, with the two conditions imposed by successive implications.",
+      "scope_and_credit": "These are the conditions of the first OEIS COMMENTS conjecture in the entry credited to Mélika Tebni.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed prime is 3, and the OEIS value a(3)=56 gives residue 2 modulo 3.",
+      "clause": "integer-witness-and-residue",
+      "conclusion": "At each permitted p the two conjuncts yield an integer value for a(p) and its congruence to 2 modulo p.",
+      "definitions": "The first conjunct casts z to the rationals. The second is integer modular congruence with modulus p.",
+      "dependencies": "This clause uses the earlier rational coefficient function, the integer-to-rational cast and integer congruence from Mathlib.",
+      "hypotheses": "Primality and 2 < p are the only input conditions. The required witness supplies integrality of the generated coefficient.",
+      "nonvacuity": "The equality fixes the witness to the actual coefficient value, so congruence alone does not meet the full obligation.",
+      "quantifiers": "The existential integer z is inside the prime binder, and the conjunction imposes both conditions on the same witness.",
+      "scope_and_credit": "This is the positive direction of the first Tebni conjecture. The fixed TrureTuring result proves the same claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1d0e20eb6af4b1a1985e9d9c1aa8d76c3d94e7494326621b711831a788e2fb3",
+  "repository": "lean4human/L4H-20261210-105017-2EDA-tebni-a364822-odd-prime-congruence",
+  "reviewer_operation": "site-review-CW3790uPF3ymGRsl6E0Y4Vy9WQ3GpReCdJWFughaHDY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS A364822 NAME, OFFSET and first COMMENTS line correspond to the frozen README and Target.lean. The six clauses account for factorial scaling, both formal series, the invertible denominator, the natural prime domain with its strict bound, and the integral coefficient and its residue. The second COMMENTS conjecture concerns powers of two and has a separate coordinate. The two stronger targets are recorded in the TrureTuring archive. The frozen proposition states the full positive claim of the first conjecture credited to Mélika Tebni.",
+  "source_digest": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the sequence $a(n)$ for nonnegative integers $n$ by the exponential generating function\n$$\n\\sum_{n=0}^{\\infty} a(n)\\frac{x^n}{n!}\n=\\frac{\\cosh x}{1-2\\sinh x}.\n$$\nThis identity is interpreted in the ring of formal power series over $\\mathbb{Q}$, so $a(n)=n![x^n]\\bigl(\\cosh x/(1-2\\sinh x)\\bigr)$.",
+      "id": "egf-coefficient",
+      "lean_fragment": "noncomputable def TebniA364822Target.a (n : ℕ) : ℚ :=\n  (n.factorial : ℚ) * coeff n (TebniA364822Target.cosh * (1 - 2 * TebniA364822Target.sinh)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\cosh x=\\sum_{k\\ge0}x^{2k}/(2k)!$",
+      "id": "formal-cosh",
+      "lean_fragment": "noncomputable def TebniA364822Target.cosh : ℚ⟦X⟧ :=\n  mk fun n => if Even n then ((n.factorial : ℚ))⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sinh x=\\sum_{k\\ge0}x^{2k+1}/(2k+1)!$",
+      "id": "formal-sinh",
+      "lean_fragment": "noncomputable def TebniA364822Target.sinh : ℚ⟦X⟧ :=\n  mk fun n => if Even n then 0 else ((n.factorial : ℚ))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series $1-2\\sinh x$ has coefficient $1$ in degree zero and is invertible in $\\mathbb{Q}[[x]]$.",
+      "id": "denominator-unit",
+      "lean_fragment": "(1 - 2 * TebniA364822Target.sinh)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p$ is a natural number, $p$ is prime, and $p>2$.",
+      "id": "odd-prime-domain",
+      "lean_fragment": "∀ p : ℕ, p.Prime → 2 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, there exists $z\\in\\mathbb{Z}$ with $z=a(p)$ in $\\mathbb{Q}$ and $z\\equiv 2\\pmod p$.",
+      "id": "integer-witness-and-residue",
+      "lean_fragment": "∃ z : ℤ, (z : ℚ) = TebniA364822Target.a p ∧ z ≡ 2 [ZMOD p]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27110490dda87a21dc55b2d529d5096a446949e9",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the sequence using rational formal power series and captures integrality and the prime residue with one integer witness.",
+      "credit": "The conjecture is credited to Mélika Tebni through the OEIS A364822 entry dated 7 November 2023. The matching formal proof is the fixed TrureTuring declaration D5.S1.Recurrence.Residue.TebniA364822.result.",
+      "motivation": "OEIS A364822 records a congruence at every odd prime index for the coefficients of a hyperbolic exponential generating function.",
+      "statement": "Define the sequence $a(n)$ for nonnegative integers $n$ by the exponential generating function\n$$\n\\sum_{n=0}^{\\infty} a(n)\\frac{x^n}{n!}\n=\\frac{\\cosh x}{1-2\\sinh x}.\n$$\nThis identity is interpreted in the ring of formal power series over $\\mathbb{Q}$, so $a(n)=n![x^n]\\bigl(\\cosh x/(1-2\\sinh x)\\bigr)$.\n\nTebni conjectures that for every prime $p>2$, the coefficient $a(p)$ is an integer satisfying\n$$\na(p)\\equiv 2\\pmod p.\n$$\nEquivalently, there exists $z\\in\\mathbb{Z}$ with $z=a(p)$ in $\\mathbb{Q}$ and $z\\equiv 2\\pmod p$.",
+      "title": "Tebni's odd-prime congruence conjecture for OEIS A364822"
+    },
+    "zh": {
+      "contribution": "Lean 用有理形式幂级数定义数列，并用同一个整数见证表达相应项的整数性和模该素数的余数。",
+      "credit": "猜想归于 Mélika Tebni，见署期 2023 年 11 月 7 日的 OEIS A364822。对应的形式化证明归于 TrureTuring 的固定声明 D5.S1.Recurrence.Residue.TebniA364822.result。",
+      "motivation": "OEIS A364822 对双曲函数指数生成函数的系数提出了适用于每个奇素数下标的同余猜想。",
+      "statement": "对非负整数 $n$，用指数生成函数定义数列 $a(n)$\n$$\n\\sum_{n=0}^{\\infty} a(n)\\frac{x^n}{n!}\n=\\frac{\\cosh x}{1-2\\sinh x}.\n$$\n将上述恒等式理解为有理数域 $\\mathbb{Q}$ 上的形式幂级数恒等式，即 $a(n)=n![x^n]\\bigl(\\cosh x/(1-2\\sinh x)\\bigr)$。\n\nTebni 猜想，对于每个满足 $p>2$ 的素数 $p$，系数 $a(p)$ 是整数，并且\n$$\na(p)\\equiv 2\\pmod p.\n$$\n等价地，存在整数 $z\\in\\mathbb{Z}$，使得 $z=a(p)$ 在 $\\mathbb{Q}$ 中成立，并且 $z\\equiv 2\\pmod p$。",
+      "title": "Tebni 关于 OEIS A364822 的奇素数同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105017-2EDA-tebni-a364822-odd-prime-congruence",
+  "review_scope": {
+    "boundary_cases": "Degree zero is included in the series. Prime two is excluded by the strict bound, and the source value a(2)=9 exhibits why extending the bound would fail.",
+    "correspondence": {
+      "conclusion": "At each such p the target gives an integer z whose rational cast equals a(p) and which is congruent to 2 modulo p.",
+      "correspondence": "The existential cast records integrality implicit in the integer-sequence congruence. The factorial scaling translates exponential coefficients into ordinary power series coefficient extraction.",
+      "definitions": "Use rational formal cosh and sinh with even and odd reciprocal-factorial coefficients, respectively. Multiply the degree-n coefficient of their stated quotient by n factorial.",
+      "hypotheses": "The universal natural p satisfies p.Prime and 2 < p. The denominator has constant coefficient one, so its invertibility follows from the definition.",
+      "reviewer": "site-review-CW3790uPF3ymGRsl6E0Y4Vy9WQ3GpReCdJWFughaHDY",
+      "scope": "The target covers the entire first COMMENTS conjecture. The companion congruence on powers of two and the two archive strengthening targets have separate coordinates.",
+      "source_statement": "The first conjecture in OEIS A364822 COMMENTS asks for a(p) congruent to 2 modulo p for every prime p > 2. The NAME and OFFSET specify the exponential generating function and starting index."
+    },
+    "dependencies": "The target imports Mathlib for formal power series, coefficients, parity, factorials, casts, primality and integer congruence. The separate solution uses the fixed TrureTuring theorem.",
+    "domains": "Series are in ℚ⟦X⟧ and their coefficients in ℚ. Degrees and p are natural. The witness and the modular congruence are in the integers.",
+    "nonvacuity": "The denominator has constant coefficient one, making coefficient extraction well defined. The prime p=3 satisfies the quantifier conditions.",
+    "preparer": "site-publication-27110490dda87a21dc55b2d529d5096a446949e9",
+    "reviewer": "site-review-CW3790uPF3ymGRsl6E0Y4Vy9WQ3GpReCdJWFughaHDY",
+    "source_sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921",
+    "target_digest": "6f683a0087d5cd1fd4cf05dc8ea85b81914add1b7acf418ecbadc4ad664dc4e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mélika Tebni"
+    ],
+    "locator": "A364822, COMMENTS, first conjecture: “Conjectures: For p prime (p > 2), a(p) == 2 (mod p).” The NAME and OFFSET fields specify the exponential generating function and index starting at zero.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring proves the full conjecture, including an integer witness for each odd prime, in D5.S1.Recurrence.Residue.TebniA364822.result at 1161e97e2525bf5f234321685d4420c8c52f30a4. The problem archive records this as the resolution of issue #18643.",
+    "revision": "27110490dda87a21dc55b2d529d5096a446949e9",
+    "sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921"
+  },
+  "source_digest": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921",
+  "sources": {
+    "README.md": {
+      "sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def TebniA364822Target.cosh : ℚ⟦X⟧ :=\n  mk fun n => if Even n then ((n.factorial : ℚ))⁻¹ else 0\n\nnoncomputable def TebniA364822Target.sinh : ℚ⟦X⟧ :=\n  mk fun n => if Even n then 0 else ((n.factorial : ℚ))⁻¹\n\nnoncomputable def TebniA364822Target.a (n : ℕ) : ℚ :=\n  (n.factorial : ℚ) * coeff n (TebniA364822Target.cosh * (1 - 2 * TebniA364822Target.sinh)⁻¹)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → 2 < p →\n    ∃ z : ℤ, (z : ℚ) = TebniA364822Target.a p ∧ z ≡ 2 [ZMOD p]\n",
+    "state": "preparing",
+    "target_digest": "6f683a0087d5cd1fd4cf05dc8ea85b81914add1b7acf418ecbadc4ad664dc4e4"
+  },
+  "target_id": "proposition"
+}

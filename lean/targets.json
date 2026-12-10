@@ -24,6 +24,30 @@
           "value": "该猜想刻画双曲函数指数生成函数中每个奇素数下标系数对该下标取模后的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is included in the series. Prime two is excluded by the strict bound, and the source value a(2)=9 exhibits why extending the bound would fail.",
+        "correspondence": {
+          "conclusion": "At each such p the target gives an integer z whose rational cast equals a(p) and which is congruent to 2 modulo p.",
+          "correspondence": "The existential cast records integrality implicit in the integer-sequence congruence. The factorial scaling translates exponential coefficients into ordinary power series coefficient extraction.",
+          "definitions": "Use rational formal cosh and sinh with even and odd reciprocal-factorial coefficients, respectively. Multiply the degree-n coefficient of their stated quotient by n factorial.",
+          "hypotheses": "The universal natural p satisfies p.Prime and 2 < p. The denominator has constant coefficient one, so its invertibility follows from the definition.",
+          "reviewer": "site-review-CW3790uPF3ymGRsl6E0Y4Vy9WQ3GpReCdJWFughaHDY",
+          "scope": "The target covers the entire first COMMENTS conjecture. The companion congruence on powers of two and the two archive strengthening targets have separate coordinates.",
+          "source_statement": "The first conjecture in OEIS A364822 COMMENTS asks for a(p) congruent to 2 modulo p for every prime p > 2. The NAME and OFFSET specify the exponential generating function and starting index."
+        },
+        "dependencies": "The target imports Mathlib for formal power series, coefficients, parity, factorials, casts, primality and integer congruence. The separate solution uses the fixed TrureTuring theorem.",
+        "domains": "Series are in ℚ⟦X⟧ and their coefficients in ℚ. Degrees and p are natural. The witness and the modular congruence are in the integers.",
+        "evidence": {
+          "audit_sha256": "de57a34585ee754f69edadfb874769b5fe55a73111f8b2ff3186fd5725a7c8ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1d0e20eb6af4b1a1985e9d9c1aa8d76c3d94e7494326621b711831a788e2fb3"
+        },
+        "nonvacuity": "The denominator has constant coefficient one, making coefficient extraction well defined. The prime p=3 satisfies the quantifier conditions.",
+        "preparer": "site-publication-27110490dda87a21dc55b2d529d5096a446949e9",
+        "reviewer": "site-review-CW3790uPF3ymGRsl6E0Y4Vy9WQ3GpReCdJWFughaHDY",
+        "source_sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921",
+        "target_digest": "6f683a0087d5cd1fd4cf05dc8ea85b81914add1b7acf418ecbadc4ad664dc4e4"
+      },
       "source": {
         "authors": [
           "Mélika Tebni"
@@ -34,7 +58,7 @@
         "revision": "27110490dda87a21dc55b2d529d5096a446949e9",
         "sha256": "c576510499c326ba71734846ad7691e2c5d9c2fd590646c9ad85f13769ce2921"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f683a0087d5cd1fd4cf05dc8ea85b81914add1b7acf418ecbadc4ad664dc4e4"
     }
   }
